@@ -10,7 +10,7 @@ import { ServerUrl } from '../App';
 import { useDispatch } from 'react-redux';
 import { setUserData } from '../redux/userSlice';
 
-function Auth() {
+function Auth({isModel = false}) {
     const dispatch = useDispatch()
 
     const handleGoogleAuth = async () => {
