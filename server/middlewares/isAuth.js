@@ -12,7 +12,8 @@ const isAuth = async (req,res,next) => {
         if(!verifyToken){
             return res.status(400).json({message:"User does not have a valid token"})
         }
-        req.userId = verifyToken.userId
+        req.userId = verifyToken.userId;
+        next();
     } catch (error) {
         return res.status(500).json({message:`isAuth error:${error}`})
         

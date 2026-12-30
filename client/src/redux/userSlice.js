@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-const counterSlice = createSlice({
+const userSlice = createSlice({
     name:"user",
     initialState:{
         userData: null

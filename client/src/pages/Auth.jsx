@@ -7,23 +7,43 @@ import { signInWithPopup } from 'firebase/auth';
 import {auth , provider} from '../utils/firebase';
 import axios from "axios"
 import { ServerUrl } from '../App';
+import { useDispatch } from 'react-redux';
+import { setUserData } from '../redux/userSlice';
 
 function Auth() {
+    const dispatch = useDispatch()
 
     const handleGoogleAuth = async () => {
-        try{
-            const response = await signInWithPopup(auth,provider)
-            let User = response.user
-            let name = User.displayName
-            let email = User.email
-            const result = await axios.post(ServerUrl + "/api/auth/google" , {name, email} , {withCredentials:true})
-            console.log(result.data)
+    try {
+        console.log("Starting Google authentication...");
 
-        }catch(error){
-            console.log(error)
+        const response = await signInWithPopup(auth, provider);
+        console.log("Firebase authentication successful!");
 
-        }
+        const User = response.user;
+
+        const name = User.displayName;
+        const email = User.email;
+
+        console.log("User:", name, email);
+        console.log("Sending user to backend...");
+
+        const result = await axios.post(
+            ServerUrl + "/api/auth/google",
+            { name, email },
+            { withCredentials: true }
+        );
+
+        console.log("Backend response:", result.data);
+
+        dispatch(setUserData(result.data));
+
+    } catch (error) {
+        console.error("AUTH ERROR:", error.code, error.message);
+        console.error(error);
+        dispatch(setUserData(null));
     }
+};
 
   return (
     <div className='w-full min-h-screen bg-[#f3f3f3] flex items-center justify-center px-6 py-20'>
